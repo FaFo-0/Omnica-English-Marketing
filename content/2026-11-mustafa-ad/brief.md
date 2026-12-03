@@ -30,4 +30,6 @@ Screen inserts: `library/screenshots/2026-11-23-practice-ru/`.
 - **Mustafa on camera:** FaFo is fine with it legally.
 
 ## Before it runs
-- The Meta Pixel is not on omnicaenglish.com yet. It needs FaFo's Pixel ID.
+- Done: the Meta Pixel is live on omnicaenglish.com (2026-11-24).
+
+Phone copy of the script: `script-card.png` (saved to WhatsApp).
