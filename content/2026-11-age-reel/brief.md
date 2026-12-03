@@ -1,6 +1,6 @@
 # Reel: how to say «Мне 30 лет»
 
-**Status:** sample, 2026-11-18, waiting for FaFo's feedback.
+**Status:** old style (before «Карточка дня»), not posted. Files are final; the code that made them was replaced.
 **Goal:** a quick "Как сказать по-английски…" Reel: a phrase Russian speakers translate word for word.
 **Format:** Reel 1080 × 1920, ~12 s, purple background, no voice yet. Source: `engine/motion` composition `Age`. Final file: `reel.mp4`, cover `cover.png`.
 

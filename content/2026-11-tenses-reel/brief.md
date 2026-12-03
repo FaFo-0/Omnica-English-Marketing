@@ -1,6 +1,6 @@
 # Reel: 12 tenses are one table
 
-**Status:** sample, 2026-11-18, waiting for FaFo's feedback.
+**Status:** old style (before «Карточка дня»), not posted. Files are final; the code that made them was replaced.
 **Goal:** a save-worthy Reel that shrinks a scary topic (12 English tenses) into one 3 × 4 table. First "table" format post of the content engine (`content-engine.md`).
 **Format:** Reel 1080 × 1920, ~17 s, purple background, no voice yet (music added in Instagram). Source: `engine/motion` composition `Tenses`. Final file: `reel.mp4`, cover `cover.png`.
 

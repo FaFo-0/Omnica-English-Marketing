@@ -1,0 +1,17 @@
+{
+  "kind": "word",
+  "label": "Что это значит?",
+  "front": [
+    "actually"
+  ],
+  "guess": "актуально?",
+  "right": "на самом деле",
+  "mark": "на самом деле",
+  "example": {
+    "en": "Actually, I don't like coffee.",
+    "ru": "На самом деле я не люблю кофе."
+  },
+  "note": "«Актуально» — это relevant.",
+  "cta": "Сохраните карточку",
+  "n": 2
+}

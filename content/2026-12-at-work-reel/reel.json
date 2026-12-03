@@ -1,0 +1,18 @@
+{
+  "kind": "quiz",
+  "label": "Как правильно?",
+  "front": [
+    "Я на работе."
+  ],
+  "options": [
+    "I'm on work.",
+    "I'm at work."
+  ],
+  "answer": 1,
+  "wrong": "I'm on work.",
+  "right": "I'm at work.",
+  "mark": "at",
+  "note": "Ещё: at home, at school.",
+  "cta": "Сохраните карточку",
+  "n": 3
+}

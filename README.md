@@ -11,6 +11,7 @@ Everything we publish, and everything we make it from. It follows one workflow a
 | `templates/` | Shared reusable designs (Story, post, carousel). Every piece starts from one of them. |
 | `content/` | One folder per piece, named `YYYY-MM-name/`. It holds `brief.md` plus the **final** files only. |
 | `archive/` | Pieces that are already published and no longer edited. |
+| `engine/` | The daily Reel engine «Карточка дня»: style, topic bank, render code. To make a Reel, ask Claude to use the `make-reel` skill. |
 | `inbox/` | Unsorted files dropped in from FaFo's laptop, waiting to be sorted. |
 
 ## How we make a piece
