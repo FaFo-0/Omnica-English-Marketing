@@ -13,5 +13,37 @@
   },
   "note": "«Актуально» — это relevant.",
   "cta": "Сохраните карточку",
-  "n": 2
+  "n": 2,
+  "script": [
+    {
+      "beat": "front",
+      "say": "Что значит actually?",
+      "lat": "Shto znáchit actually?"
+    },
+    {
+      "beat": "guess",
+      "say": "Думаете, «актуально»? Нет.",
+      "lat": "Dúmayete, «aktuálno»? Nyet."
+    },
+    {
+      "beat": "right",
+      "say": "Это «на самом деле».",
+      "lat": "Éto «na sámom déle»."
+    },
+    {
+      "beat": "extra",
+      "say": "Actually, I don't like coffee.",
+      "lat": "Actually, I don't like coffee."
+    },
+    {
+      "beat": "note",
+      "say": "А «актуально» — это relevant.",
+      "lat": "A «aktuálno» — éto relevant."
+    },
+    {
+      "beat": "cta",
+      "say": "Сохраните карточку!",
+      "lat": "Sokhraníte kártochku!"
+    }
+  ]
 }

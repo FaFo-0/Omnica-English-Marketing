@@ -34,3 +34,15 @@ save("pen", n * strokes * (1 + 0.5 * np.sin(2 * np.pi * 38 * d)), 0.22)
 d = t(0.12)
 save("pop", np.sin(2 * np.pi * (900 - 2500 * d) * d) * np.exp(-d * 40), 0.3)
 print("public/sfx: flip.wav pen.wav pop.wav")
+
+# intro: quick rising swoosh into a bright two-note chime — grabs attention on frame 0
+d = t(0.9); n = rng.standard_normal(len(d))
+rise = band(n, 900, 7000) * np.clip(d / 0.28, 0, 1) ** 2 * (d < 0.3)
+ding = sum(np.sin(2 * np.pi * f * d) * np.exp(-np.maximum(d - s, 0) * 7) * (d >= s)
+           for f, s in ((1318.5, 0.28), (1975.5, 0.36)))
+save("intro", rise * 0.6 + ding * 0.5, 0.45)
+
+# tick: soft clock tick for the think bar
+d = t(0.06)
+save("tick", band(rng.standard_normal(len(d)), 2000, 6000) * np.exp(-d * 120), 0.25)
+print("+ intro.wav tick.wav")

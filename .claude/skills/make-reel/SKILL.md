@@ -32,15 +32,21 @@ From the bank in `engine/topics.md`, or FaFo's idea. Never repeat a topic under 
   "alt": "optional second correct way",
   "example": { "en": "word only: example", "ru": "its translation" },
   "note": "teacher's handwritten note, max ~8 words, says why",
-  "cta": "Сохраните карточку"
+  "cta": "Сохраните карточку",
+  "script": [
+    { "beat": "front", "say": "Russian voice-over line", "lat": "Latin transliteration with stress marks (á é í ó ú ý)" },
+    { "beat": "wrong | right | guess | extra | note | cta", "say": "…", "lat": "…" }
+  ]
 }
 ```
 `n` = next number in `topics.md`. Limits are in `STYLE.md`.
 
-Then `brief.md` next to it: copy the layout of the newest `content/*-reel/brief.md` (title, status, format, caption). Caption: Russian with «вы», a hook line, the rule in 2–4 short lines, «Сохраните…» with 📌, the brand line «Преподаватель + технология, которая ничего не забывает. Пробный урок — по ссылке в профиле.», 3–4 Russian hashtags. Max two emoji. No prices.
+Always write the `script` (the voice-over FaFo may record; ≤ 20 s spoken; each line starts with different words; see *Sound* in `STYLE.md`). FaFo doesn't speak Russian: `lat` must be easy to read aloud, stress marked on every Russian word of 2+ syllables, no apostrophes (soft signs make him pause). Each line's first two words must not appear in the line before it (the sync looks for them), so don't open `wrong`/`note` with an English word the previous line already said — e.g. «Первый вариант — ошибка», not «On work — ошибка».
+
+Then `brief.md` next to it: copy the layout of the newest `content/*-reel/brief.md` (title, status, format, **Music**, **Recording script**, caption). Music: always 2–3 Instagram search terms that fit the card (table in `STYLE.md`). Caption: Russian with «вы», a hook line, the rule in 2–4 short lines, «Сохраните…» with 📌, the brand line «Преподаватель + технология, которая ничего не забывает. Пробный урок — по ссылке в профиле.», 3–4 Russian hashtags. Max two emoji. No prices.
 
 ## 4. Russian check (always)
-Run the `russian-check` skill on the folder (reel.json + caption; no voice, skip TTS). Apply its fixes. Add «Russian: checked with `russian-check` <date>, fixes applied.» to the brief.
+Run the `russian-check` skill on the folder (reel.json incl. `script` + `lat` stress marks, and the caption; skip TTS checks). Apply its fixes. Add «Russian: checked with `russian-check` <date>, fixes applied.» to the brief.
 
 ## 5. Render
 Setup once per session:
@@ -52,7 +58,7 @@ Render (cloud session; locally drop the two env vars):
 cd engine/motion
 NODE_USE_ENV_PROXY=1 REMOTION_BROWSER=/opt/pw-browsers/chromium node render.mjs <folder-name>
 ```
-Writes `reel.mp4` + `cover.png` into the folder. If FaFo put a `voice.m4a` (his own English recording) in the folder, it plays when the answer appears.
+Writes `reel.mp4` + `cover.png` into the folder. Sound modes (`STYLE.md`): FaFo's recording of the whole script as `voiceover.m4a` (or .mp3/.wav/.ogg) → the animation syncs to it via Soniox (`align.mjs`, writes `timing.json`; check its `heard` text matches the script); `voice.m4a` = English line only; neither = silent. Files FaFo sends in chat land in `/root/.claude/uploads/…`: copy them into the folder with the right name. Re-render after a new recording.
 
 ## 6. Look at it
 Render stills of frames 60 (front), 290 (back = cover) and 370 (deck) with `npx remotion still src/index.jsx <folder> out/x.png --frame=N --scale=0.4 --browser-executable /opt/pw-browsers/chromium` and read them. Fix anything cut off, wrapped badly or overlapping, then re-render. Don't change the style itself without FaFo (`STYLE.md`).
@@ -60,5 +66,5 @@ Render stills of frames 60 (front), 290 (back = cover) and 370 (deck) with `npx 
 ## 7. Save and send
 - `engine/topics.md`: move the topic to *Made* (№, folder, status "draft <date>").
 - Commit (`git add content/<folder> engine/topics.md`) and push on the session's branch.
-- Send FaFo the `reel.mp4` (SendUserFile) and, in chat, the caption ready to paste. Tell him: add music in Instagram, use `cover.png` as the cover.
+- Send FaFo the `reel.mp4` (SendUserFile) and, in chat: the caption ready to paste, the **music** suggestion (search terms + volume), `cover.png` as the cover, and — if he may want to record — the recording script (the `lat` lines, numbered, with the tips from `STYLE.md`).
 - When he says it's posted: status "posted <date> <link>" in the brief and in `topics.md`.

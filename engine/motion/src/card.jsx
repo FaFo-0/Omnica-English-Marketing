@@ -3,7 +3,8 @@
 // 3D flip → English answer with a yellow marker → the teacher's red-pen
 // note → the card drops onto the deck. ~13 s. Works with the sound off.
 // A Reel is content/<piece>/reel.json; see the make-reel skill for fields.
-import React from "react";
+import React, { createContext, useContext } from "react";
+import { DEFAULT_T } from "./timeline.js";
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadSerif } from "@remotion/google-fonts/PTSerif";
@@ -17,9 +18,8 @@ const C = { purple: "#6716A4", yellow: "#FFCA00", cream: "#FFF9ED", ink: "#33253
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" };
 
 // Timeline (frames at 30 fps)
-export const T = { think: 24, thinkLen: 75, flip: 104, flipLen: 16, wrong: 124, right: 140, extra: 172, note: 196, outro: 310, end: 380 };
-const COVER_FRAME = 290;
-export { COVER_FRAME };
+const TCtx = createContext(DEFAULT_T);
+const useT = () => useContext(TCtx);
 
 const useSpringAt = (at, config = { damping: 15, mass: 0.6 }) => {
   const frame = useCurrentFrame();
@@ -74,6 +74,7 @@ const Hand = ({ at, children, size = 66, color = C.pen, rotate = -2, style }) =>
 const CARD = { left: 90, top: 410, width: 900, height: 1110 };
 
 const Front = ({ r }) => {
+  const T = useT();
   const frame = useCurrentFrame();
   const bar = interpolate(frame, [T.think, T.think + T.thinkLen], [100, 0], clamp);
   return (
@@ -85,7 +86,7 @@ const Front = ({ r }) => {
         </Pop>
         {r.guess && (
           <div style={{ textAlign: "center" }}>
-            <Strike at={T.think + 48}><Hand at={T.think + 6} size={84} color={C.ink} rotate={-3}>{r.guess}</Hand></Strike>
+            <Strike at={T.guessStrike}><Hand at={T.think + 6} size={84} color={C.ink} rotate={-3}>{r.guess}</Hand></Strike>
           </div>
         )}
         {r.options && (
@@ -110,6 +111,7 @@ const Front = ({ r }) => {
 };
 
 const Back = ({ r }) => {
+  const T = useT();
   const word = r.kind === "word";
   return (
     <>
@@ -137,6 +139,7 @@ const Back = ({ r }) => {
 };
 
 const Card = ({ r }) => {
+  const T = useT();
   const frame = useCurrentFrame();
   const enter = useSpringAt(0, { damping: 14, mass: 0.8 });
   const angle = interpolate(frame, [T.flip, T.flip + T.flipLen], [0, 180], { ...clamp, easing: Easing.inOut(Easing.cubic) });
@@ -156,6 +159,7 @@ const Card = ({ r }) => {
 };
 
 const Deck = () => {
+  const T = useT();
   const frame = useCurrentFrame();
   const o = interpolate(frame, [T.outro + 4, T.outro + 18], [0, 1], clamp);
   const ghost = (rot, dx, dy, bg) => (
@@ -164,14 +168,17 @@ const Deck = () => {
   return <>{ghost(6, 40, 30, C.lavender)}{ghost(-8, -36, 18, "#F3E9D6")}</>;
 };
 
-const Outro = ({ r }) => (
+const Outro = ({ r }) => {
+  const T = useT();
+  return (
   <>
     <Pop at={T.outro + 14} style={{ position: "absolute", top: 1330, left: 0, right: 0, textAlign: "center", fontFamily: SERIF, fontStyle: "italic", fontSize: 84, color: C.yellow }}>{r.cta ?? "Сохраните карточку"}</Pop>
     <Pop at={T.outro + 22} style={{ position: "absolute", top: 1500, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
       <Img src={staticFile("lockup-dark.svg")} style={{ height: 78 }} />
     </Pop>
   </>
-);
+  );
+};
 
 const Header = ({ r }) => (
   <Pop at={2} style={{ position: "absolute", top: 270, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
@@ -181,23 +188,36 @@ const Header = ({ r }) => (
   </Pop>
 );
 
-const Sounds = ({ r, voice }) => (
-  <>
-    <Sequence from={T.flip}><Audio src={staticFile("sfx/flip.wav")} /></Sequence>
-    {r.guess && <Sequence from={T.think + 48}><Audio src={staticFile("sfx/pen.wav")} /></Sequence>}
-    {r.wrong && <Sequence from={T.wrong + 10}><Audio src={staticFile("sfx/pen.wav")} /></Sequence>}
-    <Sequence from={T.right}><Audio src={staticFile("sfx/pop.wav")} /></Sequence>
-    {r.note && <Sequence from={T.note}><Audio src={staticFile("sfx/pen.wav")} volume={0.7} /></Sequence>}
-    {voice && <Sequence from={T.right + 4}><Audio src={staticFile(voice)} /></Sequence>}
-  </>
-);
+// Sound: intro chime on frame 0 (grabs attention), ticks while thinking (silent
+// Reels only), flip, pen, tick. Quieter under FaFo's voice-over.
+const Sounds = ({ r, voice, voiceover }) => {
+  const T = useT();
+  const v = T.voiced ? 0.55 : 1;
+  const sfx = (at, name, vol = 1) => at >= 0 && <Sequence from={at}><Audio src={staticFile(`sfx/${name}.wav`)} volume={vol * v} /></Sequence>;
+  return (
+    <>
+      {sfx(0, "intro")}
+      {!T.voiced && [0, 30, 60].map(d => <React.Fragment key={d}>{sfx(T.think + d, "tick", 0.8)}</React.Fragment>)}
+      {sfx(T.flip, "flip")}
+      {r.guess && sfx(T.guessStrike, "pen")}
+      {r.wrong && sfx(T.wrong + 10, "pen")}
+      {sfx(T.right, "pop")}
+      {r.note && sfx(T.note, "pen", 0.7)}
+      {sfx(T.outro, "flip", 0.6)}
+      {voice && !voiceover && <Sequence from={T.right + 4}><Audio src={staticFile(voice)} /></Sequence>}
+      {voiceover && <Audio src={staticFile(voiceover)} />}
+    </>
+  );
+};
 
-export const CardReel = ({ reel, voice }) => (
+export const CardReel = ({ reel, voice, voiceover, T }) => (
+  <TCtx.Provider value={T ?? DEFAULT_T}>
   <AbsoluteFill style={{ background: `radial-gradient(110% 70% at 50% 45%, #7A22BF 0%, ${C.purple} 45%, ${C.deep} 100%)` }}>
     <Header r={reel} />
     <Deck />
     <Card r={reel} />
     <Outro r={reel} />
-    <Sounds r={reel} voice={voice} />
+    <Sounds r={reel} voice={voice} voiceover={voiceover} />
   </AbsoluteFill>
+  </TCtx.Provider>
 );

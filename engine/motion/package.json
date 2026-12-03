@@ -1,6 +1,7 @@
 {
   "name": "omnica-content-engine",
   "private": true,
+  "type": "module",
   "scripts": {
     "studio": "remotion studio src/index.jsx",
     "render": "node render.mjs"

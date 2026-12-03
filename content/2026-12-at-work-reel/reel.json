@@ -14,5 +14,32 @@
   "mark": "at",
   "note": "Ещё: at home, at school.",
   "cta": "Сохраните карточку",
-  "n": 3
+  "n": 3,
+  "script": [
+    {
+      "beat": "front",
+      "say": "Как сказать «Я на работе»? I'm on work или I'm at work?",
+      "lat": "Kak skazát «Ya na rabóte»? I'm on work íli I'm at work?"
+    },
+    {
+      "beat": "wrong",
+      "say": "Первый вариант — ошибка.",
+      "lat": "Pérvy variánt — oshíbka."
+    },
+    {
+      "beat": "right",
+      "say": "Правильно: I'm at work.",
+      "lat": "Právilno: I'm at work."
+    },
+    {
+      "beat": "note",
+      "say": "Точно так же: at home, at school.",
+      "lat": "Tóchno tak zhe: at home, at school."
+    },
+    {
+      "beat": "cta",
+      "say": "Сохраните карточку!",
+      "lat": "Sokhraníte kártochku!"
+    }
+  ]
 }

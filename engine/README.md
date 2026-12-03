@@ -1,6 +1,6 @@
 # Content engine: «Карточка дня»
 
-One short, silent Reel a day: **one flashcard, one fact about English**. Owner's choice (FaFo, 2026-12-03): our own look, short, no paid voice. Music is added in Instagram; FaFo may record an English line himself.
+One short Reel a day: **one flashcard, one fact about English**. Owner's choice (FaFo, 2026-12-03): our own look, short, no paid voice. Music is added in Instagram; FaFo may record an English line himself.
 
 **To make one, any session:** use the `make-reel` skill (`.claude/skills/make-reel/`). It covers picking a topic, writing, the Russian check, rendering and saving.
 
@@ -20,4 +20,4 @@ One short, silent Reel a day: **one flashcard, one fact about English**. Owner's
 ## Learned so far
 
 - 2026-11: a dark "glow" style modelled on a popular Russian English-teaching account was rejected as too close to it. Take ideas (one idea per video, a quiz moment, a "save this" ending), never the look.
-- 2026-12: ElevenLabs voice-over rejected (cost). Videos are silent + music.
+- 2026-12: ElevenLabs voice-over rejected (cost). Default is silent + sound effects + music from Instagram (always recommend the music). FaFo may record the English line, or the whole script (≤ 30 s), himself; the animation syncs to his voice via Soniox.

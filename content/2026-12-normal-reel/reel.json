@@ -11,5 +11,37 @@
   "alt": "Not bad.",
   "note": "Так не отвечают: normal — это «обычный».",
   "cta": "Сохраните карточку",
-  "n": 1
+  "n": 1,
+  "script": [
+    {
+      "beat": "front",
+      "say": "Как дела? — Нормально. Как ответить по-английски?",
+      "lat": "Kak delá? — Normálno. Kak otvétit po-anglíyski?"
+    },
+    {
+      "beat": "wrong",
+      "say": "Не говорите normal.",
+      "lat": "Ne govoríte normal."
+    },
+    {
+      "beat": "right",
+      "say": "Скажите: I'm good, thanks.",
+      "lat": "Skazhíte: I'm good, thanks."
+    },
+    {
+      "beat": "extra",
+      "say": "Или: not bad.",
+      "lat": "Íli: not bad."
+    },
+    {
+      "beat": "note",
+      "say": "Normal — это «обычный».",
+      "lat": "Normal — éto «obýchny»."
+    },
+    {
+      "beat": "cta",
+      "say": "Сохраните карточку!",
+      "lat": "Sokhraníte kártochku!"
+    }
+  ]
 }
