@@ -20,6 +20,8 @@ FaFo's brother runs his school this way (about 150 students), and FaFo chose it 
 
 **Setup (done 2026-11-24):** business portfolio **Omnica English** (FaFo's Facebook login) holds the Facebook Page "Omnica English" (renamed from "English by Mustafa"), Instagram @omnica.english, and a new ad account **"Omnica English"** (Almaty, USD, card added). Pixel/dataset **"Omnica English website" 1843145336730051** is connected to that ad account and live on omnicaenglish.com (public pages only: PageView, ViewContent on /prices, Contact on WhatsApp/Telegram taps, CompleteRegistration). Domain omnicaenglish.com verified (DNS TXT on Vercel). Pixel confirmed receiving PageView + Contact in Test events (2026-11-24). Old ad accounts are unused: 1092053238658149 (Instagram login; Ad 1, $16.87) and 1382855486624323 (personal, never paid). A second portfolio "omnica.english" (Instagram login) is empty; leave it.
 
+**Restricted 2026-11-24 (seen 2026-12-07):** Meta restricted the new ad account (ID 52557506918750) for "automation". Most likely cause: on setup day Claude checked the live Pixel with a scripted browser that hid its automation flag, plus a brand-new account and card on the same day. FaFo requested review. Rules from now on: **never test the live site, Pixel or Meta with automated browsers** (check on localhost/preview, or FaFo taps once on his phone); don't open another ad account while one is restricted (Meta treats it as dodging the restriction).
+
 ## Step 1: Creative test (CT)
 - **One campaign, budget at campaign level (CBO), broad targeting.** No interests: the only variable is the creative.
   - Omnica: Kazakhstan (or the tested country), Russian, adults. Keep Advantage+ audience on, unless leads skew to the wrong ages.
