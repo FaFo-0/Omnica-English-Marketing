@@ -1,0 +1,366 @@
+{
+ "fps": 30,
+ "beats": [
+  {
+   "id": "hook",
+   "from": 0,
+   "type": "sally",
+   "hook": true,
+   "en": "Do you learn words but never use them?",
+   "subs": [
+    {
+     "text": "Учите слова,",
+     "at": 13
+    },
+    {
+     "text": "но так и не используете?",
+     "at": 40
+    }
+   ],
+   "dur": 79,
+   "enter": false,
+   "exit": false
+  },
+  {
+   "id": "never",
+   "from": 79,
+   "type": "sally",
+   "subs": [
+    {
+     "text": "Хотите никогда",
+     "at": 3
+    },
+    {
+     "text": "не забывать новые слова",
+     "at": 21
+    },
+    {
+     "text": "на английском?",
+     "at": 53
+    }
+   ],
+   "dur": 78,
+   "enter": false,
+   "exit": false
+  },
+  {
+   "id": "begin",
+   "from": 157,
+   "type": "sally",
+   "subs": [
+    {
+     "text": "В Omnica English",
+     "at": 4
+    },
+    {
+     "text": "индивидуальный урок —",
+     "at": 33
+    },
+    {
+     "text": "это только начало.",
+     "at": 56
+    }
+   ],
+   "dur": 87,
+   "enter": false,
+   "exit": false
+  },
+  {
+   "id": "words",
+   "from": 244,
+   "type": "screen",
+   "label": "СЛОВА УРОКА",
+   "shots": [
+    {
+     "src": "s3_student_lesson.mp4",
+     "at": 0.5,
+     "len": 1.2
+    },
+    {
+     "src": "s3_student_lesson.mp4",
+     "at": 19.3
+    }
+   ],
+   "subs": [
+    {
+     "text": "После созвона",
+     "at": 3
+    },
+    {
+     "text": "все новые слова",
+     "at": 27
+    },
+    {
+     "text": "автоматически попадают",
+     "at": 50
+    },
+    {
+     "text": "в ваш личный словарь.",
+     "at": 83
+    }
+   ],
+   "dur": 128,
+   "enter": true,
+   "exit": false
+  },
+  {
+   "id": "srs",
+   "from": 372,
+   "type": "screen",
+   "label": "ПОВТОРЕНИЕ",
+   "shots": [
+    {
+     "src": "s4_flashcards.mp4",
+     "at": 2.5
+    }
+   ],
+   "subs": [
+    {
+     "text": "Наша система",
+     "at": 0
+    },
+    {
+     "text": "интервального повторения",
+     "at": 23
+    },
+    {
+     "text": "помогает вспоминать слова",
+     "at": 52
+    },
+    {
+     "text": "именно тогда,",
+     "at": 88
+    },
+    {
+     "text": "когда они начинают",
+     "at": 104
+    },
+    {
+     "text": "забываться.",
+     "at": 131
+    }
+   ],
+   "dur": 155,
+   "enter": false,
+   "exit": false
+  },
+  {
+   "id": "lib1",
+   "from": 527,
+   "type": "screen",
+   "label": "БИБЛИОТЕКА · БЕСПЛАТНО",
+   "shots": [
+    {
+     "src": "s5_library.mp4",
+     "at": 0.4
+    }
+   ],
+   "subs": [
+    {
+     "text": "Повторяйте слова",
+     "at": 0
+    },
+    {
+     "text": "в нашей бесплатной библиотеке:",
+     "at": 21
+    }
+   ],
+   "dur": 71,
+   "enter": false,
+   "exit": false
+  },
+  {
+   "id": "lib2",
+   "from": 598,
+   "type": "screen",
+   "label": "БИБЛИОТЕКА · БЕСПЛАТНО",
+   "subsTop": true,
+   "shots": [
+    {
+     "src": "s5_library.mp4",
+     "at": 6.3
+    }
+   ],
+   "subs": [
+    {
+     "text": "читайте материал,",
+     "at": 0
+    },
+    {
+     "text": "нажимайте на любое",
+     "at": 27
+    },
+    {
+     "text": "незнакомое слово",
+     "at": 54
+    },
+    {
+     "text": "и сохраняйте его",
+     "at": 83
+    },
+    {
+     "text": "в свой персональный словарь.",
+     "at": 108
+    }
+   ],
+   "dur": 160,
+   "enter": false,
+   "exit": true
+  },
+  {
+   "id": "hw1",
+   "from": 758,
+   "type": "sally",
+   "subs": [
+    {
+     "text": "А между уроками",
+     "at": 0
+    },
+    {
+     "text": "вы можете выполнять",
+     "at": 26
+    },
+    {
+     "text": "домашнее задание",
+     "at": 53
+    },
+    {
+     "text": "на платформе.",
+     "at": 76
+    }
+   ],
+   "dur": 102,
+   "enter": false,
+   "exit": false
+  },
+  {
+   "id": "hw2",
+   "from": 860,
+   "type": "screen",
+   "label": "ПРОВЕРКА ПРЕПОДАВАТЕЛЕМ",
+   "shots": [
+    {
+     "src": "s6d_feedback.mp4",
+     "at": 4.2,
+     "rate": 1.25
+    }
+   ],
+   "subs": [
+    {
+     "text": "Преподаватель проверяет",
+     "at": 5
+    },
+    {
+     "text": "каждое упражнение",
+     "at": 35
+    },
+    {
+     "text": "и оставляет",
+     "at": 61
+    },
+    {
+     "text": "подробный разбор ошибок.",
+     "at": 79
+    }
+   ],
+   "dur": 120,
+   "enter": true,
+   "exit": false
+  },
+  {
+   "id": "cal",
+   "from": 980,
+   "type": "screen",
+   "label": "РАСПИСАНИЕ",
+   "shots": [
+    {
+     "src": "s7_calendar.mp4",
+     "at": 3,
+     "rate": 1.4
+    }
+   ],
+   "subs": [
+    {
+     "text": "Управлять расписанием легко:",
+     "at": 0
+    },
+    {
+     "text": "вы сами выбираете",
+     "at": 49
+    },
+    {
+     "text": "свободные часы",
+     "at": 86
+    },
+    {
+     "text": "в календаре",
+     "at": 108
+    },
+    {
+     "text": "вашего преподавателя.",
+     "at": 126
+    }
+   ],
+   "dur": 163,
+   "enter": false,
+   "exit": true
+  },
+  {
+   "id": "native",
+   "from": 1143,
+   "type": "sally",
+   "subs": [
+    {
+     "text": "В нашей школе",
+     "at": 1
+    },
+    {
+     "text": "вы также можете заниматься",
+     "at": 24
+    },
+    {
+     "text": "с носителями языка",
+     "at": 62
+    },
+    {
+     "text": "и иностранцами.",
+     "at": 100
+    }
+   ],
+   "dur": 131,
+   "enter": false,
+   "exit": false
+  },
+  {
+   "id": "cta",
+   "from": 1274,
+   "type": "sally",
+   "subs": [
+    {
+     "text": "Напишите нам в WhatsApp,",
+     "at": 0
+    },
+    {
+     "text": "чтобы записаться",
+     "at": 30
+    },
+    {
+     "text": "на пробный урок.",
+     "at": 50
+    }
+   ],
+   "dur": 86,
+   "enter": false,
+   "exit": false
+  }
+ ],
+ "end": {
+  "at": 45.5,
+  "dur": 78,
+  "headline": "Пробный урок\nодин на один",
+  "button": "Напишите нам в WhatsApp",
+  "domain": "omnicaenglish.com",
+  "from": 1360
+ },
+ "total": 1438
+}

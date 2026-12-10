@@ -1,0 +1,7 @@
+node_modules/
+.remotion/
+.cache/
+out/
+.DS_Store
+source/rough-cut-v5.mp4
+exports/omnica-sally-ad.mp4
