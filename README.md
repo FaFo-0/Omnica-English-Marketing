@@ -29,4 +29,5 @@ Everything we publish, and everything we make it from. It follows one workflow a
 - **No large files in git.** Raw video and anything over about 10 MB go to Google Drive, with the link in `brief.md`.
 - **Screenshots come from the real app, using the QA accounts** (`npm run qa:setup`, `node scripts/dev-login.mjs student`). Never use real students' data. No AI-generated UI, fake reviews or invented results.
 - **Phone-sized screenshots** for Stories and Reels (390 px wide at 3×). Desktop captures are for the website only.
+- **Meta: no grey zones.** If something might break Meta's rules (Facebook, Instagram, Ads, Pixel), we don't do it; ask FaFo. No bots, no automated browsers on the live site or Meta, no hidden automation flags, no fake events, engagement or followers. Full rule in the app's `CLAUDE.md`.
 - **Business facts** (prices, the trial, payment) come from `POLICY.md` and the live `/prices` page. Never invent them.
