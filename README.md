@@ -12,6 +12,7 @@ Everything we publish, and everything we make it from. It follows one workflow a
 | `content/` | One folder per piece, named `YYYY-MM-name/`. It holds `brief.md` plus the **final** files only. |
 | `archive/` | Pieces that are already published and no longer edited. |
 | `engine/` | The daily Reel engine «Карточка дня»: style, topic bank, render code. To make a Reel, ask Claude to use the `make-reel` skill. |
+| `video/` | Older Sally-ad edit tools (`sally-ad-v1/`): the rough-cut pipeline (v1–v5), screen-recording scripts and the finished edit. The video files themselves live on [Google Drive](https://drive.google.com/drive/folders/1E6SHzFrAHHQhtKylZ7BNtYCnwDfOZYBI), not in git. |
 | `inbox/` | Unsorted files dropped in from FaFo's laptop, waiting to be sorted. |
 
 ## How we make a piece
